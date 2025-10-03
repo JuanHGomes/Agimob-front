@@ -1,0 +1,464 @@
+/* ESTILOS GERAIS */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #ffffff;
+}
+main {
+    padding: 20px;
+}
+
+/* HEADER E NAVBAR */
+header {
+    border-bottom: 1px solid #eee;
+    background-color: #ffffff;
+}
+
+/* LOGO STYLES */
+.agimob-logo-container {
+    text-align: left;
+    padding: 20px 0 10px 0;
+    /* margin-left: center; */ /* Removed invalid value */
+}
+.agimob-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0066f2;
+    letter-spacing: -1.0px;
+    position: relative;
+}
+.letter-i {
+    position: relative;
+}
+.agimob-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #77DF40;
+    border-radius: 50%;
+    top: -9px;
+    left: 150%;
+    transform: translateX(-50%);
+}
+
+.menu-navegacao {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 15px 0;
+    margin: 0;
+    gap: 25px;
+    text-align: center;
+}
+.menu-navegacao a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* SEÇÃO PRINCIPAL (TOPO) */
+.titulo-principal {
+    font-size: 2.2rem;
+    color: black;
+    margin-top: 40px;
+    text-align: center;
+    font-family: sans-serif;
+}
+.titulo-principal .destaque-azul {
+    color: #0066f2;
+}
+.subtitulo {
+    font-size: 1.1rem;
+    color: black;
+    max-width: 600px;
+    margin: 20px auto;
+    line-height: 1.6;
+    text-align: center;
+    font-family: sans-serif;
+}
+.grupo-botoes {
+    margin-top: 30px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    font-family: sans-serif;
+}
+.btn-azul {
+    background-color: #e6f0ff;
+    color: #0066f2;
+    border-color: #0066f2;
+}
+.btn-verde {
+    background-color: #e9fbe0;
+    color: #5a9e31;
+    border-color: #77DF40;
+}
+
+/* ESTILOS DA SEÇÃO DO CARROSSEL */
+.secao-carrossel {
+    padding: 40px 0;
+    background-color: #0066f2;
+}
+.titulo-secao {
+    text-align: center;
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 30px;
+}
+.carrossel-container {
+    position: relative;
+    max-width: 900px;
+    width: 90%;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    padding: 40px 20px;
+    margin: 0 auto;
+}
+.carrossel-wrapper { 
+    display: flex; transition: transform 0.5s ease-in-out; 
+}
+.carrossel-slide {
+     min-width: 100%; box-sizing: border-box; padding: 0 20px; 
+    }
+.quadro {
+    background-color: white; border: 1px solid white;
+    border-radius: 8px; padding: 20px; font-family: sans-serif;
+}
+.quadro h3 { color: #0056b3; margin-top: 0; text-align: center; }
+.quadro > p { text-align: center; margin-bottom: 20px;}
+.vantagens-desvantagens-container { display: flex; gap: 15px; margin-top: 20px; text-align: left; }
+.coluna { flex: 1; padding: 15px; border-radius: 6px; }
+.coluna h4 { margin-top: 0; margin-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 8px; }
+.coluna ul { margin: 0; padding-left: 20px; }
+.coluna ul li { margin-bottom: 8px; font-size: 0.9em; }
+.vantagens { background-color: #e6ffed; border: 1px solid white; }
+.desvantagens { background-color: #fff0e6; border: 1px solid white; }
+.btn-carrossel { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(0, 0, 0, 0.5); color: white; border: none; padding: 10px 15px; border-radius: 50%; cursor: pointer; font-size: 1.5em; z-index: 10; transition: background-color 0.3s ease; }
+.btn-carrossel:hover { background-color: rgba(0, 0, 0, 0.7); }
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+.carrossel-indicadores { text-align: center; margin-top: 20px; }
+.dot { height: 12px; width: 12px; margin: 0 5px; background-color: #0066f2; border-radius: 50%; display: inline-block; cursor: pointer; transition: background-color 0.3s ease; }
+.dot.active { background-color: #fff; }
+.dot:hover { background-color: #0056b3; 
+}
+
+/* ESTILOS DA SEÇÃO DE BENEFÍCIOS */
+.secao-beneficios {
+    padding: 40px 20px;
+    background-color: #f9f9f9;
+}
+.subtitulo-carrossel {
+    font-size: 1rem;
+    color: white;
+    max-width: 600px;
+    margin: 10px auto 30px auto;
+    line-height: 1.4;
+    text-align: center;
+    font-family: sans-serif;
+}
+.secao-beneficios .titulo-secao {
+    color: #333;
+}
+.beneficios-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.beneficio {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1 1 min(300px, 100%);
+    box-sizing: border-box;
+    text-align: center;
+    min-width: 250px;
+    font-family: sans-serif;
+}
+.beneficio h3 {
+    color: #0066f2;
+    margin-top: 0;
+}
+.beneficio p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ESTILOS DO RODAPÉ */
+footer {
+    background-color: #0066f2;
+    color: white;
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 0.9rem;
+    font-family: sans-serif;
+}
+footer a {
+    color: #cce0ff;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Estilo da calculadora */
+/* Container principal */
+.calculadora-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Formulário à esquerda */
+.calculadora-form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.calculadora-form h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.calculadora-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: #444;
+}
+
+.calculadora-form input[type="text"],
+.calculadora-form input[type="number"] {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  transition: border 0.3s;
+}
+
+.calculadora-form input:focus {
+  border-color: #3b82f6;
+  outline: none;
+}
+
+.calculadora-form button {
+  width: 100%;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.calculadora-form button:hover {
+  background: #2563eb;
+}
+
+/* Área de resultado à direita */
+.calculadora-resultado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 2px dashed #cbd5e1;
+  padding: 2rem;
+  text-align: center;
+  color: #475569;
+  font-size: 1.1rem;
+  flex-direction: column;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .calculadora-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* Estilos para checkbox*/
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.campo-checkbox input[type="checkbox"] {
+    width: auto;
+    margin-bottom: 0;
+}
+.campo-checkbox label {
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+.resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f1f1f1;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+}
+.pdf-download {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #77DF40;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.pdf-download:hover {
+    background-color: #5a9e31;
+}
+/* ESTILOS RESPONSIVOS */
+@media (max-width: 768px) {
+    .menu-navegacao {
+        flex-direction: column;
+        align-items: center;
+    }
+    .menu-navegacao li {
+        margin: 10px 0;
+    }
+    .secao-beneficios {
+        padding: 20px 10px;
+        background-color: #f9f9f9;
+        text-align: center;
+        font-weight: normal;
+        margin-top: 20px;
+    }
+    .beneficios-container {
+        gap: 15px;
+    }
+    .beneficio {
+        padding: 15px;
+        flex: 1 1 calc(50% - 30px);
+        min-width: 200px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .beneficio:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    .beneficio h3 {
+        font-size: 1.2rem;
+    }
+    .beneficio p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin: 10px 0 0 0;
+    }
+    .carrossel-container {
+        padding: 30px 15px;
+    }
+    .btn-carrossel {
+        padding: 8px 12px;
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 600px) {
+    .beneficio {
+        flex: 1 1 100%;
+        min-width: unset;
+    }
+}
+
+@media (max-width: 480px) {
+    .titulo-principal {
+        font-size: 1.8rem;
+    }
+    .subtitulo {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+    .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .carrossel-container {
+        width: 100%;
+        padding: 20px 10px;
+    }
+    .btn-carrossel {
+        padding: 8px 12px;
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 400px) {
+    .menu-navegacao {
+        gap: 15px;
+    }
+    .beneficio h3 {
+        font-size: 1rem;
+    }
+    .beneficio p {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .titulo-principal {
+        font-size: 1.5rem;
+    }
+    .subtitulo {
+        font-size: 0.9rem;
+    }
+    .btn {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+    .carrossel-container {
+        padding: 15px 5px;
+    }
+    .btn-carrossel {
+        padding: 5px 8px;
+        font-size: 0.9em;
+    }
+}
+
+/* Estilo para feedback de validação nos campos de formulário */
+.calculadora-container input:invalid {
+    border-color: #d32f2f;
+}
+.calculadora-container input:invalid:focus {
+    border-color: #d32f2f;
+    box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2);
+    outline: none;
+}
+/* FIM DOS ESTILOS GERAIS */

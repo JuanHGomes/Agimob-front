@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIMOB - Simulador de Financiamento</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="corzinha.css">
+    <script src="https://unpkg.com/imask"></script>
+</head>
+
+<body>
+    <header>
+        <div class="agimob-logo-container">
+            <div class="agimob-logo">
+                <span class="agimob-text">AG<span class="letter-i">I<span class="agimob-dot"></span></span>MOB</span>
+            </div>
+        </div>
+        <nav>
+            <ul class="menu-navegacao">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#como-funciona">Como funciona</a></li>
+                <li><a href="#calculadora">Calculadora</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <h1 class="titulo-principal"> 
+            <span>Simulador de</span> 
+            <span class="destaque-azul">Financiamento</span>
+            <span>Imobiliário</span>
+        </h1>
+        <p class="subtitulo">
+            Compare sistemas SAC e PRICE, veja as melhores condições para clientes AGIMOB 
+            e tome decisões financeiras inteligentes.
+        </p>
+        <div class="grupo-botoes">
+            <a href="#calculadora" class="btn btn-azul">Acessar o Simulador</a>
+            <a href="#beneficios" class="btn btn-verde">Conhecer Benefícios</a>
+        </div>
+    </main>
+    <section id="como-funciona" class="secao-carrossel">
+        <h2 class="titulo-secao">Como funcionam os sistemas de financiamento?</h2>
+        <P class="subtitulo-carrossel">Conheça as diferenças entre os sistemas SAC e PRICE para escolher a melhor opção para seu perfil</P>
+        <div class="carrossel-container">
+            <button class="btn-carrossel prev-btn">&lt;</button>
+            <div class="carrossel-wrapper">
+                <div class="carrossel-slide">
+                    <div class="quadro">
+                        <h3>1. SAC (Sistema de Amortização Constante)</h3>
+                        <p>As parcelas começam mais altas e diminuem com o tempo, pois a amortização da dívida é constante.</p>
+                        
+                        <p class="Como-funciona-sac">Como funciona</p>
+
+                        <li>Parcelas começam maiores e diminuem com o tempo</li>
+                        <li>Amortização constante do saldo devedor</li>
+                        <li>Menor pagamento de juros total</li>
+                        <li>Ideal para quem tem maior renda inicial</li>
+                        
+                        
+                        <div class="vantagens-desvantagens-container">
+                            <div class="coluna vantagens">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Economia significativa de juros no total</li>
+                                    <li>As parcelas diminuem mensalmente</li>
+                                    <li>O saldo devedor reduz mais rapidamente</li>
+                                </ul>
+                            </div>
+                            <div class="coluna desvantagens">
+                                <h4>⚠️ Desvantagens</h4>
+                                <ul>
+                                    <li>As parcelas iniciais são mais altas</li>
+                                    <li>Maior comprometimento de renda no início</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carrossel-slide">
+                    <div class="quadro">
+                        <h3>2. Tabela PRICE</h3>
+                        <p>Sistema de parcelas fixas do início ao fim, ideal para quem busca previsibilidade no orçamento.</p>
+                       
+                        <p class="Como-funciona-price">Como funciona</p>
+
+                        <li>Parcelas iguais durante todo o financiamento</li>
+                        <li>Amortização crescente do saldo devedor</li>
+                        <li>Maior previsibilidade do orçamento</li>
+                        <li>Ideal para renda estável</li>
+                        <div class="vantagens-desvantagens-container">
+                            <div class="coluna vantagens">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Parcelas fixas e previsíveis</li>
+                                    <li>Valor inicial da parcela é menor que no SAC</li>
+                                    <li>Mais fácil de aprovar com renda inicial menor</li>
+                                </ul>
+                            </div>
+                            <div class="coluna desvantagens">
+                                <h4>⚠️ Desvantagens</h4>
+                                <ul>
+                                    <li>Amortização da dívida é mais lenta</li>
+                                    <li>Paga-se mais juros no total do contrato</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carrossel-slide">
+                    <div class="quadro">
+                        <h3>3. Conhecendo os Juros</h3>
+                        <p>Como os Juros Impactam seu Financiamento</p>
+
+                        <p class="Como-funciona-juros">Como funciona</p>
+
+                        <li>Juros incidem sobre o saldo devedor restante</li>
+                        <li>Taxa nominal vs taxa efetiva anual</li>
+                        <li>Juros compostos aumentam o custo total</li>
+                        <li>Pagamento antecipado reduz juros futuros</li>
+
+                        <div class="vantagens-desvantagens-container">
+                            <div class="coluna vantagens">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Compreensão do custo real do financiamento</li>
+                                    <li>Estratégias para reduzir juros pagos</li>
+                                    <li>Melhor tomada de decisão financeira</li>
+                                </ul>
+                            </div>
+                            <div class="coluna desvantagens">
+                                <h4>⚠️ Desvantagens</h4>
+                                <ul>
+                                    <li>Impacto significativo no valor total</li>
+                                    <li>Complexidade dos cálculos financeiros</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carrossel-slide">
+                    <div class="quadro">
+
+                        <h3>4. O que é Amortização?</h3>
+                        <p>Estrutura de Pagamento do Financiamento</p>
+                        <p>Composição detalhada das parcelas: amortização, juros e saldo devedor</p>
+                        <div>
+                        <p class="Como-funciona -amortização"></p>
+                        <p class="Como funciona">Como funciona</p>
+                        </div>
+
+                        <li>Evolução mês a mês do seu financiamento</li>
+                        <li>Amortização reduz o saldo devedor principal</li>
+                        <li>Cada parcela se divide entre amortização e juros</li>
+                        <li>Juros são calculados sobre o saldo restante</li>
+
+                        <div class="vantagens-desvantagens-container">
+                            <div class="coluna vantagens">
+                                <h4>✅ Vantagens</h4>
+                                <ul>
+                                    <li>Transparência total dos valores</li>
+                                    <li>Controle da evolução do saldo devedor</li>
+                                    <li>Planejamento de quitação antecipada</li>
+                                </ul>
+                            </div>
+                            <div class="coluna desvantagens">
+                                <h4>⚠️ Desvantagens</h4>
+                                <ul>
+                                    <li>Complexidade inicial para entender</li>
+                                    <li>Necessita acompanhamento constante.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-carrossel next-btn">&gt;</button>
+            <div class="carrossel-indicadores">
+                <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculadora" class="secao-calculadora">
+  <h2 class="titulo-secao" style="color: black;">Simule seu Financiamento</h2>
+  
+  <div class="calculadora-container">
+  <!-- Formulário -->
+  <div class="calculadora-form">
+    <h2>Calculadora de Financiamento</h2>
+    <p>Simule seu financiamento e compare os sistemas</p>
+
+    <label for="valorImovel">Valor do Imóvel *</label>
+    <input type="number" id="valorImovel" placeholder="Ex: 300.000">
+
+    <label for="entrada">Valor da Entrada *</label>
+    <input type="number" id="entrada" placeholder="Ex: 60.000">
+
+    <label for="prazo">Prazo de Financiamento (anos)</label>
+    <input type="number" id="prazo" placeholder="Ex: 20, 25, 30...">
+
+    <label for="renda">Renda Bruta Mensal (R$)</label>
+    <input type="number" id="renda" placeholder="Ex: 5.000">
+
+    <button type="submit">Calcular</button>
+  </div>
+
+  <!-- Resultado -->
+  <div class="calculadora-resultado">
+    <img src="icone-calculadora.png" alt="Calculadora" width="60">
+    <p>Preencha os dados para ver os resultados</p>
+  </div>
+</div>
+    <div class="calculadora-completa">
+        
+    
+    <!-- bloco da calculadora -->
+    <form id="form-simulacao" class="form-simulacao">
+      <div class="campo-formulario">
+        <label for="valor-imovel">Valor do Imóvel (R$):</label>
+        <input type="number" id="valor-imovel" name="valor-imovel" placeholder="300.000" required>
+      </div>
+      <div class="campo-formulario">
+        <label for="entrada">Valor da Entrada (R$):</label>
+        <input type="number" id="entrada" name="entrada" required placeholder="60.000">
+      </div>
+      <div class="campo-formulario">
+        <label for="prazo">Prazo do Financiamento (anos):</label>
+        <input type="number" id="prazo" name="prazo" required placeholder="30"> 
+      </div>
+      <div class="campo-formulario">
+        <label for="renda-bruta">Renda Bruta Mensal:</label>
+        <input type="number" step="0.01" id="renda-bruta" name="renda-bruta" required placeholder="5.000">
+        
+        <div class="campo-checkbox">
+          <input type="checkbox" id="incluir-participante" name="incluir-participante">
+          <label for="incluir-participante">Incluir renda do participante?</label>
+        </div>
+        
+        <div id="campos-participante" style="display:none; margin-top: 15px;">
+          <label for="nome-participante">Nome do participante:</label>
+          <input type="text" id="nome-participante" name="nome-participante" class="nome-participante" placeholder="Nome do participante">
+          <label for="renda-participante">Renda do participante:</label>
+          <input type="number" id="renda-participante" name="renda-participante" class="renda-participante" placeholder="Renda do participante">
+        </div>
+      </div>
+      <div class="campo-formulario">
+        <label for="sistema">Sistema de Amortização:</label>
+        <select id="sistema" name="sistema" required>
+          <option value="SAC">SISTEMA SAC</option>
+          <option value="PRICE">SISTEMA PRICE</option>
+          <option value="AMBOS">COMPARAR AMBOS</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-azul">Simular</button>
+    </form>
+
+    <!-- bloco do resultado, fora do form -->
+    <div id="resultado-simulacao" class="resultado-simulacao" style="display:none;">
+      <h3>Resultado da Simulação</h3>
+      <div id="detalhes-simulacao"></div>
+      <canvas id="grafico-parcelas" width="400" height="200"></canvas>
+      <div id="acoes-resultado" style="margin-top: 20px; display: none;">
+        <button id="btn-baixar-pdf" class="btn btn-azul">Baixar PDF</button>
+        <button id="btn-enviar-email" class="btn btn-verde">Enviar por E-mail</button>
+        <div id="container-email" style="display: none; margin-top: 15px;">
+          <input type="email" id="input-email" placeholder="Digite seu e-mail" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+          <button id="btn-confirmar-envio" class="btn btn-azul" style="margin-left: 5px;">Confirmar Envio</button>
+          <p id="feedback-email" style="font-size: 0.9em; margin-top: 5px;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="beneficios" class="secao-beneficios" style="background-color: #0066f2;">
+        <h2 class="titulo-secao" style="color: white;">Benefícios Exclusivos para Clientes AGIMOB</h2>
+        <p class="subtitulo-secao" style="text-align: center; color: white;">Vantagens especiais que só quem financia com a AGIMOB tem acesso</p>
+        <div class="beneficios-container">
+            <div class="beneficio">
+                <h3>🎁 Seguro Incluído Gratuitamente</h3>
+                <p>Todo cliente AGIMOB GANHA o seguro do financiamento sem custo adicional. Uma proteção extra que garante tranquilidade para você e sua família, incluída automaticamente no seu contrato.</p>
+            </div>
+            <div class="beneficio">
+                <h3>⚡ Parcelas Flexíveis</h3>
+                <p>Oferecemos sistemas de parcelas flexíveis com a possibilidade de antecipar parcelas quando você tiver recursos disponíveis. Reduza o tempo do seu financiamento e economize ainda mais em juros.</p>
+            </div>
+            <div class="beneficio">
+                <h3>🔄 Possibilidade de Repactuação</h3>
+                <p>Você pode renegociar o prazo total do financiamento para reduzir sua parcela mensal, adaptando-se às mudanças na sua vida financeira.</p>
+                <p id="detalhe">Flexibilidade: Até 2 repactuações por ano, máximo de 3 no total (sujeito à análise e negociação)</p>
+            </div>
+            <div class="beneficio">
+                <h3>🛡️ Seguro Prestamista Embutido</h3>
+                <p>O valor do seguro prestamista já está embutido no contrato. Em caso de insegurança financeira temporária, o seguro cobre suas parcelas por até 12 meses consecutivos.</p>
+                <p id="detalhe" style="box-shadow: none;">Proteção Total: Cobertura automática sem burocracia adicional em momentos de dificuldade</p>
+            </div>
+        </div>
+    </section> 
+
+    <footer>
+        <p>&copy; 2025 AGIMOB. Todos os direitos reservados.</p>
+        <p>Desenvolvido por Equipe AGIMOB</p>
+        <p>Simulador de financiamento mais confiável e transparente do mercado.</p>
+    </footer>
+
+    <script>
+        // Seu script para mostrar/esconder campos está perfeito e foi mantido
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkbox = document.getElementById('incluir-participante');
+            const campos = document.getElementById('campos-participante');
+            const rendaInput = document.getElementById('renda-participante');
+            
+            checkbox.addEventListener('change', function() {
+                if (checkbox.checked) {
+                    campos.style.display = 'block';
+                    nomeInput.required = true;
+                    rendaInput.required = true;
+                } else {
+                    campos.style.display = 'none';
+                    nomeInput.required = false;
+                    rendaInput.required = false;
+                    nomeInput.value = '';
+                    rendaInput.value = '';
+                }
+            });
+        });
+    </script>
+</footer>
+
+<script>
+    // Espera todo o conteúdo da página carregar
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // --- LÓGICA DA MÁSCARA DE MOEDA ---
+        
+        // 1. Define as opções da máscara
+        const maskOptions = {
+            mask: Number,  // Define o tipo de máscara como numérica
+            radix: ',',    // Define a vírgula como separador decimal
+            thousandsSeparator: '.', // Define o ponto como separador de milhar
+            scale: 2,      // Permite até 2 casas decimais
+            min: 0         // O valor mínimo é zero
+        };
+
+        // 2. Seleciona todos os campos que receberão a máscara
+        const valorImovelInput = document.getElementById('valor-imovel');
+        const entradaInput = document.getElementById('entrada');
+        const rendaBrutaInput = document.getElementById('renda-bruta');
+        const rendaParticipanteInput = document.getElementById('renda-participante');
+        
+        // 3. Aplica a máscara a cada um dos campos
+        const valorImovelMask = IMask(valorImovelInput, maskOptions);
+        const entradaMask = IMask(entradaInput, maskOptions);
+        const rendaBrutaMask = IMask(rendaBrutaInput, maskOptions);
+        const rendaParticipanteMask = IMask(rendaParticipanteInput, maskOptions);
+
+        
+        // --- LÓGICA PARA INCLUIR PARTICIPANTE (mantida e ajustada) ---
+        
+        const checkbox = document.getElementById('incluir-participante');
+        const camposParticipante = document.getElementById('campos-participante'); 
+        const nomeInput = document.getElementById('nome-participante');
+        
+        camposParticipante.setAttribute('aria-hidden', 'true');
+
+        checkbox.addEventListener('change', function() {
+            const isChecked = checkbox.checked;
+            
+            camposParticipante.style.display = isChecked ? 'block' : 'none';
+            camposParticipante.setAttribute('aria-hidden', !isChecked);
+
+            nomeInput.required = isChecked;
+            rendaParticipanteInput.required = isChecked;
+
+            if (!isChecked) {
+                nomeInput.value = '';
+                // Limpa o valor usando a API da máscara
+                rendaParticipanteMask.value = ''; 
+            }
+        });
+        
+        // --- Pontuações automatica guys
+        
+        const form = document.getElementById('form-simulacao');
+        form.addEventListener('submit', function(event) {
+            // event.preventDefault(); // Descomente para testar sem enviar o formulário
+            
+            // Antes de calcular, você precisa pegar os valores SEM a máscara
+            console.log("Valor do imóvel (sem formatação):", valorImovelMask.unmaskedValue);
+            console.log("Valor da entrada (sem formatação):", entradaMask.unmaskedValue);
+            console.log("Renda bruta (sem formatação):", rendaBrutaMask.unmaskedValue);
+            
+            // É o 'unmaskedValue' que você usará nos seus cálculos!
+            // Exemplo: const valorCalculo = parseFloat(valorImovelMask.unmaskedValue);
+        });
+    });
+</script>
+    <script src="response.js"></script>
+
+</body>
+</html>
