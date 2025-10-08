@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIMOB - Simulador de Financiamento Imobiliário</title>
+    <link rel="stylesheet" href="corzinha.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="nav-logo">AG<span class="i-container">I<span class="logo-dot"></span></span>MOB</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
+                <li class="nav-item"><a href="#simulador" class="nav-link">Simulador</a></li>
+                <li class="nav-item"><a href="#beneficios" class="nav-link">Benefícios</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container hero-container">
+                <h1 class="hero-title">Simulador de Financiamento Imobiliário</h1>
+                <p class="hero-subtitle">
+                    Compare sistemas SAC e PRICE, veja as melhores condições para clientes AGIMOB e tome decisões financeiras inteligentes.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#simulador" class="btn btn-primary">Acessar Calculadora</a>
+                    <a href="#beneficios" class="btn btn-secondary">Conhecer Benefícios</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works" id="como-funciona">
+            <div class="container">
+                <h2 class="section-title">Como funcionam os sistemas de financiamento?</h2>
+                <p class="section-subtitle">Conheça as diferenças entre os sistemas SAC e PRICE para escolher a melhor opção para seu perfil.</p>
+        
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <div class="carousel-slide active">
+                            <div class="slide-header">
+                                <div class="header-text">
+                                    <h3>Sistema PRICE</h3>
+                                    <span>Tabela Price (Francês)</span>
+                                    <p>Parcelas fixas com amortização crescente do principal</p>
+                                </div>
+                            </div>
+                            <div class="slide-body">
+                                <h4>Como Funciona</h4>
+                                <ul class="details-list">
+                                    <li>Parcelas iguais durante todo o financiamento</li>
+                                    <li>Amortização crescente do saldo devedor</li>
+                                    <li>Maior previsibilidade do orçamento</li>
+                                    <li>Ideal para renda estável</li>
+                                </ul>
+                                <div class="comparison-grid">
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:check-circle-bold.svg?color=%2322c55e" alt="Vantagens"> Vantagens</h5>
+                                        <ul class="advantages-list">
+                                            <li>Parcelas previsíveis e constantes</li>
+                                            <li>Facilita o planejamento financeiro</li>
+                                            <li>Menor comprometimento inicial</li>
+                                        </ul>
+                                    </div>
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:warning-bold.svg?color=%23f97316" alt="Desvantagens"> Desvantagens</h5>
+                                        <ul class="disadvantages-list">
+                                            <li>Maior pagamento total de juros</li>
+                                            <li>Amortização mais lenta no início</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <div class="carousel-slide">
+                            <div class="slide-header">
+                                <div class="header-text">
+                                    <h3>Sistema SAC</h3>
+                                    <span>Sistema de Amortização Constante</span>
+                                    <p>Parcelas decrescentes com amortização constante</p>
+                                </div>
+                            </div>
+                            <div class="slide-body">
+                                <h4>Como Funciona</h4>
+                                <ul class="details-list">
+                                    <li>Valor da amortização é fixo todo mês</li>
+                                    <li>Juros diminuem a cada parcela paga</li>
+                                    <li>Valor total da parcela diminui com o tempo</li>
+                                    <li>Ideal para quem pode pagar mais no início</li>
+                                </ul>
+                                <div class="comparison-grid">
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:check-circle-bold.svg?color=%2322c55e" alt="Vantagens"> Vantagens</h5>
+                                        <ul class="advantages-list">
+                                            <li>Menor pagamento total de juros</li>
+                                            <li>Saldo devedor diminui mais rápido</li>
+                                            <li>Bom para quitação antecipada</li>
+                                        </ul>
+                                    </div>
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:warning-bold.svg?color=%23f97316" alt="Desvantagens"> Desvantagens</h5>
+                                        <ul class="disadvantages-list">
+                                            <li>Parcelas iniciais são mais altas</li>
+                                            <li>Exige uma renda maior para aprovação</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <div class="carousel-slide">
+                             <div class="slide-header">
+                                <div class="header-text">
+                                    <h3>Juros</h3>
+                                    <span>O custo do dinheiro</span>
+                                    <p>Taxas que remuneram o banco pelo empréstimo</p>
+                                </div>
+                            </div>
+                            <div class="slide-body">
+                                <h4>Como Funciona</h4>
+                                <ul class="details-list">
+                                    <li>Calculados sobre o saldo devedor restante</li>
+                                    <li>Podem ser pré-fixados (taxa fixa) ou pós-fixados (variáveis)</li>
+                                    <li>Compostos por Custo Efetivo Total (CET)</li>
+                                    <li>Principal fator que encarece o financiamento</li>
+                                </ul>
+                                <div class="comparison-grid">
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:check-circle-bold.svg?color=%2322c55e" alt="Vantagens"> Tipos Comuns</h5>
+                                        <ul class="advantages-list">
+                                            <li>Taxa Pré-fixada: Segurança total</li>
+                                            <li>TR: Menor custo histórico</li>
+                                            <li>IPCA: Pode ser vantajoso com inflação baixa</li>
+                                        </ul>
+                                    </div>
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:warning-bold.svg?color=%23f97316" alt="Desvantagens"> Riscos</h5>
+                                        <ul class="disadvantages-list">
+                                            <li>Taxa Pós-fixada: Risco de aumento</li>
+                                            <li>CET inclui seguros e taxas extras</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <div class="carousel-slide">
+                            <div class="slide-header">
+                                <div class="header-text">
+                                    <h3>Amortização</h3>
+                                    <span>Pagamento da Dívida Real</span>
+                                    <p>Parte da parcela que reduz o valor que você pegou emprestado</p>
+                                </div>
+                            </div>
+                            <div class="slide-body">
+                                <h4>Como Funciona</h4>
+                                <ul class="details-list">
+                                    <li>Pagamento do valor principal, excluindo juros</li>
+                                    <li>Amortização extraordinária abate o saldo devedor</li>
+                                    <li>Pode ser usada para reduzir prazo ou valor da parcela</li>
+                                    <li>Fundamental para economizar em juros</li>
+                                </ul>
+                                <div class="comparison-grid">
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:check-circle-bold.svg?color=%2322c55e" alt="Vantagens"> Estratégias</h5>
+                                        <ul class="advantages-list">
+                                            <li>Usar FGTS para amortizar</li>
+                                            <li>Fazer aportes com 13º salário</li>
+                                            <li>Reduzir o prazo é mais vantajoso</li>
+                                        </ul>
+                                    </div>
+                                    <div class="comparison-column">
+                                        <h5><img src="https://api.iconify.design/ph:warning-bold.svg?color=%23f97316" alt="Desvantagens"> Pontos de Atenção</h5>
+                                        <ul class="disadvantages-list">
+                                            <li>Verificar regras do contrato</li>
+                                            <li>Não afeta seguros e taxas</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div class="carousel-nav">
+                        <button class="carousel-button prev" disabled>&lt; Anterior</button>
+                        <div class="carousel-pagination">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                            <span class="dot" data-slide="3"></span>
+                        </div>
+                        <button class="carousel-button next">Próximo &gt;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="simulator" id="simulador">
+            <div class="container">
+                <div class="simulator-header">
+                    <h2 class="section-title">Simulador de Financiamento</h2>
+                    <p class="section-subtitle">Calcule e compare as melhores opções de financiamento para seu imóvel</p>
+                </div>
+                <div class="simulator-container">
+                    <div class="calculator-form">
+                        <div class="form-header">
+                            <div class="form-icon">
+                                <img src="https://api.iconify.design/ph:calculator-fill.svg?color=%2377DF40" alt="Ícone de Calculadora">
+                            </div>
+                            <h3>Calculadora de Financiamento</h3>
+                            <p>Simule seu financiamento e compare os sistemas</p>
+                        </div>
+                        <form id="financing-form">
+                            <div class="form-group">
+                                <label for="valor-total">Valor do Imóvel *</label>
+                                <input type="text" id="valor-total" placeholder="Ex: 300.000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="valor-entrada">Valor da Entrada *</label>
+                                <input type="text" id="valor-entrada" placeholder="Ex: 60.000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prazo-anos">Prazo de Financiamento (anos)</label>
+                                <input type="number" id="prazo-anos" placeholder="Ex: 20, 25, 30 anos..." required>
+                                <small>Digite o prazo desejado (normalmente entre 10 e 35 anos)</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="renda-bruta">Renda Bruta Mensal (R$)</label>
+                                <input type="text" id="renda-bruta" placeholder="Ex: 8.000" required>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="incluir-participante">
+                                <label for="incluir-participante">Incluir Participante</label>
+                            </div>
+                            <div class="form-group conjuge-field hidden">
+                                <label for="renda-conjuge">Renda do Participante (R$)</label>
+                                <input type="text" id="renda-conjuge" placeholder="Ex: 6.000">
+                            </div>
+                            <div class="form-group">
+                                <label for="modalidade">Sistema de Financiamento</label>
+                                <select id="modalidade">
+                                    <option value="" disabled selected>Escolha o sistema</option>
+                                    <option value="ambas">Ambas (SAC e Price)</option>
+                                    <option value="sac">SAC</option>
+                                    <option value="price">Price</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="cta-button">
+                                <img src="https://api.iconify.design/ph:paper-plane-tilt-fill.svg?color=white" alt="Ícone de avião de papel">
+                                Calcular Financiamento
+                            </button>
+                        </form>
+                    </div>
+
+                   <div class="calculator-results" id="resultado-simulacao">
+    <div class="results-placeholder active">
+        <img src="https://api.iconify.design/ph:files-fill.svg?color=%23DDE4EE" alt="Ícone de arquivos">
+        <h3>Resultados da Simulação</h3>
+        <p>Preencha os dados para ver os resultados</p>
+    </div>
+    <div class="results-content">
+        <div class="results-comparison">
+            <div class="result-card" id="resultado-sac">
+                <h4>Resultado SAC</h4>
+                <p>Primeira Parcela: <span id="sac-primeira-parcela">--</span></p>
+                <p>Última Parcela: <span id="sac-ultima-parcela">--</span></p>
+                <p>Total de Juros: <span id="sac-total-juros">--</span></p>
+                <p>Total Pago: <span id="sac-total-pago">--</span></p>
+            </div>
+
+            <div class="result-card" id="resultado-price">
+                <h4>Resultado PRICE</h4>
+                <p>Parcela Fixa: <span id="price-parcela-fixa">--</span></p>
+                <p>Total de Juros: <span id="price-total-juros">--</span></p>
+                <p>Total Pago: <span id="price-total-pago">--</span></p>
+            </div>
+        </div>
+        <div class="results-actions">
+            <button id="btn-baixar-pdf" class="action-button pdf">Baixar PDF</button>
+            <button id="btn-enviar-email" class="action-button email">Enviar por E-mail</button>
+        </div>
+        <p class="disclaimer">*Cálculos baseados em uma taxa de juros de 9% a.a.</p>
+    </div>
+</div>
+
+    
+    <script src="response.js"></script>
+</body>
+</html>
