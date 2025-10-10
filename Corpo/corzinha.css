@@ -1,10 +1,10 @@
 /* ==========================================================================
-    ARQUIVO DE ESTILOS GERAIS - AGIMOB
-    ========================================================================== */
+   ARQUIVO DE ESTILOS GERAIS - AGIMOB (Refatorado)
+   ========================================================================== */
 
 /* --------------------------------------------------------------------------
-    [1] CONFIGURAÇÕES GLOBAIS E VARIÁVEIS DE COR
-    -------------------------------------------------------------------------- */
+   [1] CONFIGURAÇÕES GLOBAIS E VARIÁVEIS DE COR
+   -------------------------------------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 :root {
@@ -14,11 +14,12 @@
     --dark-text: #111827;
     --light-text: #6B7280;
     --light-blue-bg: #F0F5FF;
-    --light-green-bg: #F0FDF4; /* Adicionado para o fundo dos ícones */
+    --light-green-bg: #F0FDF4;
     --border-color: #DDE4EE;
     --carousel-header-blue: #0058D1;
 }
 
+/* Reset e Configurações Globais */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -28,14 +29,48 @@ body {
     padding-top: 80px;
 }
 .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
-.section-header { text-align: center; margin-bottom: 4rem; }
-.section-header .section-title { font-size: 2.5rem; color: var(--dark-text); margin-bottom: 1rem; }
-.section-header .section-subtitle { font-size: 1.1rem; color: var(--light-text); max-width: 600px; margin: 0 auto; }
-
 
 /* --------------------------------------------------------------------------
-    [2] HEADER E NAVBAR
-    -------------------------------------------------------------------------- */
+   [2] ESTILOS REUTILIZÁVEIS E DE COMPONENTES
+   -------------------------------------------------------------------------- */
+
+/* Cabeçalhos de Seção */
+.section-header, .simulator-header { text-align: center; margin-bottom: 4rem; }
+.section-header .section-title, .simulator-header .section-title { font-size: 2.5rem; color: var(--dark-text); margin-bottom: 1rem; }
+.section-header .section-subtitle, .simulator-header .section-subtitle { font-size: 1.1rem; color: var(--light-text); max-width: 600px; margin: 0 auto; }
+.how-it-works .section-title, .benefits .section-title { color: var(--primary-white); text-align: center; }
+.how-it-works .section-subtitle, .benefits .section-subtitle { color: #E0E0E0; text-align: center; }
+
+/* Botões - Estilo Base */
+.btn, .carousel-button, .cta-button, .view-table-btn {
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+.btn { display: inline-block; padding: 1rem 2rem; font-size: 1.1rem; border: 2px solid transparent; }
+.btn-primary { background-color: var(--primary-green); color: var(--dark-text); }
+.btn-primary:hover { background-color: #69C93A; transform: translateY(-3px); }
+.btn-secondary { background-color: var(--primary-white); color: var(--primary-blue); border-color: var(--primary-blue); }
+.btn-secondary:hover { background-color: var(--primary-blue); color: var(--primary-white); transform: translateY(-3px); }
+
+/* Ícones Centralizados (usados em vários componentes) */
+.form-icon, .feature-icon, .benefit-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem auto;
+}
+.form-icon img, .feature-icon img, .benefit-icon img { width: 32px; height: 32px; }
+.form-icon { background-color: #EBF8F0; width: 60px; height: 60px; margin-bottom: 1rem; }
+.feature-icon { width: 72px; height: 72px; }
+.benefit-icon { flex-shrink: 0; width: 44px; height: 44px; background-color: var(--primary-green); }
+
+/* --------------------------------------------------------------------------
+   [3] HEADER E NAVBAR
+   -------------------------------------------------------------------------- */
 .header {
     background-color: var(--primary-white);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -61,10 +96,7 @@ body {
     top: 50%;
     transform: translateY(-50%);
 }
-.i-container {
-    position: relative;
-    display: inline-block;
-}
+.i-container { position: relative; display: inline-block; }
 .logo-dot {
     position: absolute;
     width: 8px;
@@ -81,10 +113,9 @@ body {
 .hamburger { display: none; cursor: pointer; }
 .bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: var(--dark-text); transition: all 0.3s ease-in-out; }
 
-
 /* --------------------------------------------------------------------------
-    [3] SEÇÃO DE ABERTURA (HERO) - Fundo Branco
-    -------------------------------------------------------------------------- */
+   [4] SEÇÃO DE ABERTURA (HERO)
+   -------------------------------------------------------------------------- */
 .hero {
     min-height: calc(100vh - 80px);
     display: flex; align-items: center; justify-content: center;
@@ -94,19 +125,11 @@ body {
 .hero-title { font-size: 3.5rem; color: var(--dark-text); line-height: 1.2; margin-bottom: 1.5rem; }
 .hero-subtitle { font-size: 1.25rem; color: var(--light-text); max-width: 700px; margin: 0 auto 2.5rem auto; }
 .hero-buttons { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; text-decoration: none; border-radius: 12px; border: 2px solid transparent; transition: all 0.3s ease; cursor: pointer; }
-.btn-primary { background-color: var(--primary-green); color: var(--dark-text); }
-.btn-primary:hover { background-color: #69C93A; transform: translateY(-3px); }
-.btn-secondary { background-color: var(--primary-white); color: var(--primary-blue); border-color: var(--primary-blue); }
-.btn-secondary:hover { background-color: var(--primary-blue); color: var(--primary-white); transform: translateY(-3px); }
-
 
 /* --------------------------------------------------------------------------
-    [4] SEÇÃO "COMO FUNCIONA" (CARROSSEL) - Fundo Azul
-    -------------------------------------------------------------------------- */
+   [5] SEÇÃO "COMO FUNCIONA" (CARROSSEL)
+   -------------------------------------------------------------------------- */
 .how-it-works { padding: 80px 20px; background-color: var(--primary-blue); }
-.how-it-works .section-title { color: var(--primary-white); text-align: center;}
-.how-it-works .section-subtitle { color: #E0E0E0; text-align: center;}
 .carousel-container { position: relative; max-width: 800px; margin: 3rem auto 0 auto; overflow: hidden; }
 .carousel-track { display: flex; transition: transform 0.5s ease-in-out; }
 .carousel-slide { width: 100%; flex-shrink: 0; background-color: var(--primary-white); border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); overflow: hidden; }
@@ -120,36 +143,26 @@ body {
 .slide-body h4 { text-align: center; font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 600; }
 .details-list, .advantages-list, .disadvantages-list { list-style: none; padding-left: 1.5rem; margin-bottom: 2rem; }
 .details-list li, .advantages-list li, .disadvantages-list li { position: relative; margin-bottom: 0.8rem; color: var(--light-text); }
-/* Mantém o ícone de ponto azul para detalhes gerais */
+/* Otimização: Ícone de ponto aplicado apenas à lista de detalhes */
 .details-list li::before { content: ''; position: absolute; left: -1.5rem; top: 0.5rem; width: 8px; height: 8px; background-color: var(--primary-blue); }
-/* Otimização: Remove os pseudo-elementos duplicados dos ícones SVG */
-.advantages-list li::before, 
-.disadvantages-list li::before { 
-    content: none; 
-}
 .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .comparison-column h5 { font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
 .carousel-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; max-width: 800px; margin: 0 auto; color: var(--primary-white); }
-.carousel-button { background-color: rgba(255, 255, 255, 0.15); color: var(--primary-white); border: 1px solid rgba(255, 255, 255, 0.3); padding: 0.7rem 1.5rem; border-radius: 12px; cursor: pointer; transition: background-color 0.3s ease; }
+.carousel-button { background-color: rgba(255, 255, 255, 0.15); color: var(--primary-white); border: 1px solid rgba(255, 255, 255, 0.3); padding: 0.7rem 1.5rem; }
 .carousel-button:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.25); }
 .carousel-button:disabled { opacity: 0.5; cursor: not-allowed; }
 .carousel-pagination { display: flex; gap: 10px; }
 .dot { width: 12px; height: 12px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.3); transition: all 0.3s ease; }
 .dot.active { background-color: var(--primary-white); transform: scale(1.2); }
 
-
 /* --------------------------------------------------------------------------
-    [5] SEÇÃO SIMULADOR (NOVO DESIGN) - Fundo Branco
-    -------------------------------------------------------------------------- */
+   [6] SEÇÃO SIMULADOR
+   -------------------------------------------------------------------------- */
 .simulator { padding: 80px 20px; background-color: var(--primary-white); }
-.simulator-header { text-align: center; margin-bottom: 3rem; }
-.simulator-header .section-title { font-size: 2.5rem; color: var(--dark-text); }
-.simulator-header .section-subtitle { font-size: 1.1rem; color: var(--light-text); }
+.simulator-header { margin-bottom: 3rem; } /* Apenas a diferença */
 .simulator-container { display: flex; gap: 2rem; align-items: flex-start; }
-.calculator-form, .calculator-results { flex: 1; border: 1px solid var(--border-color); border-radius: 24px; padding: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
+.calculator-form { flex: 1; border: 1px solid var(--border-color); border-radius: 24px; padding: 2rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); }
 .form-header { text-align: center; margin-bottom: 2rem; }
-.form-icon { background-color: #EBF8F0; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 1rem auto; }
-.form-icon img { width: 32px; height: 32px; }
 .form-header h3 { color: var(--dark-text); font-size: 1.5rem; }
 .form-header p { font-size: 0.9rem; }
 .form-group { margin-bottom: 1.25rem; }
@@ -161,10 +174,10 @@ body {
 .checkbox-group label { margin-bottom: 0; }
 .checkbox-group input[type="checkbox"] { width: 1.2em; height: 1.2em; }
 .conjuge-field.hidden { display: none; }
-.cta-button { width: 100%; padding: 1rem; font-size: 1.1rem; font-weight: 600; color: var(--primary-white); background-color: var(--primary-green); border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
+.cta-button { width: 100%; padding: 1rem; font-size: 1.1rem; color: var(--primary-white); background-color: var(--primary-green); border: none; border-radius: 8px; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
 .cta-button:hover { background-color: #69C93A; }
 .cta-button img { width: 20px; height: 20px; }
-.calculator-results { padding: 0; border: none; box-shadow: none; }
+.calculator-results { padding: 0; border: none; box-shadow: none; flex: 1; }
 .results-placeholder { text-align: center; border: 1px solid var(--border-color); border-radius: 24px; padding: 2rem; min-height: 500px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .results-placeholder.active { display: flex; }
 .results-placeholder, .results-content { display: none; }
@@ -197,47 +210,38 @@ body {
 .income-percent { font-weight: 600; font-size: 1.2rem; }
 .income-status-ok { color: #059669; font-weight: 500; font-size: 0.9rem; margin-top: 0.5rem; text-align: left; }
 .income-status-bad { color: #D94632; font-weight: 500; font-size: 0.9rem; margin-top: 0.5rem; text-align: left; }
-.view-table-btn { width: 100%; background: transparent; border: 1px solid var(--primary-blue); color: var(--primary-blue); padding: 0.8rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-top: 0.5rem; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
+.view-table-btn { width: 100%; background: transparent; border: 1px solid var(--primary-blue); color: var(--primary-blue); padding: 0.8rem; border-radius: 8px; margin-top: 0.5rem; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
 .view-table-btn:hover { background-color: var(--primary-blue); color: var(--primary-white); }
 
-
 /* --------------------------------------------------------------------------
-    [5.5] SEÇÃO: POR QUE ESCOLHER O SIMULADOR
-    -------------------------------------------------------------------------- */
+   [7] SEÇÃO: POR QUE ESCOLHER O SIMULADOR
+   -------------------------------------------------------------------------- */
 .why-us { padding: 80px 20px; background-color: var(--primary-white); }
 .why-us .section-header .section-title span { color: var(--primary-blue); }
 .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
 .feature-item { text-align: center; }
-.feature-icon { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1.5rem auto; display: flex; justify-content: center; align-items: center; }
 .feature-icon.green-bg { background-color: var(--light-green-bg); }
 .feature-icon.blue-bg { background-color: var(--light-blue-bg); }
-.feature-icon img { width: 32px; height: 32px; }
 .feature-item h3 { font-size: 1.25rem; color: var(--dark-text); margin-bottom: 0.5rem; }
 .feature-item p { line-height: 1.6; }
 
-
 /* --------------------------------------------------------------------------
-    [6] SEÇÃO DE BENEFÍCIOS (NOVO DESIGN) - Fundo Azul
-    -------------------------------------------------------------------------- */
+   [8] SEÇÃO DE BENEFÍCIOS
+   -------------------------------------------------------------------------- */
 .benefits { padding: 80px 20px; background-color: var(--primary-blue); }
-.benefits .section-title { color: var(--primary-white); text-align: center; }
-.benefits .section-subtitle { color: #E0E0E0; text-align: center; }
 .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; max-width: 800px; margin-left: auto; margin-right: auto; }
 .benefit-card { background-color: var(--primary-white); padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease; }
 .benefit-card:hover { transform: translateY(-5px); }
 .benefit-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-.benefit-icon { flex-shrink: 0; width: 44px; height: 44px; background-color: var(--primary-green); border-radius: 50%; display: flex; justify-content: center; align-items: center; }
-.benefit-icon img { width: 24px; height: 24px; }
 .benefit-header h4 { font-size: 1.25rem; color: var(--dark-text); }
 .benefit-card p { line-height: 1.7; padding-left: 54px; color: var(--light-text); }
 .sub-benefit { margin-top: 1rem; margin-left: 54px; background-color: #EBF8F0; border-left: 4px solid var(--primary-green); padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; }
 .sub-benefit p { padding-left: 0; font-size: 0.9rem; color: #065F46; }
 .sub-benefit p strong { color: #047857; }
 
-
 /* --------------------------------------------------------------------------
-    [7] POPUP DE E-MAIL E TABELA
-    -------------------------------------------------------------------------- */
+   [9] POPUP DE E-MAIL E TABELA
+   -------------------------------------------------------------------------- */
 .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; z-index: 2000; }
 .popup-overlay.active { display: flex; }
 .popup-content { background-color: var(--primary-white); padding: 2.5rem; border-radius: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); width: 90%; max-width: 450px; position: relative; text-align: center; }
@@ -252,10 +256,9 @@ tbody tr:nth-child(even) { background-color: #F8F9FA; }
 .popup-actions { display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: flex-end; }
 .popup-actions .action-button { flex: none; width: auto; }
 
-
 /* --------------------------------------------------------------------------
-    [8] RESPONSIVIDADE
-    -------------------------------------------------------------------------- */
+   [10] RESPONSIVIDADE
+   -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
     .nav-menu { display: none; }
     .hamburger { display: block; }
@@ -264,10 +267,8 @@ tbody tr:nth-child(even) { background-color: #F8F9FA; }
     .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
     .nav-menu.active { display: flex; position: fixed; left: 0; top: 80px; flex-direction: column; background-color: var(--primary-white); width: 100%; text-align: center; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); padding: 1rem 0; gap: 1.5rem; }
     .simulator-container { flex-direction: column; }
-    .calculator-results { min-height: auto; }
     .results-placeholder { min-height: 350px; }
-    .benefits-grid { grid-template-columns: 1fr; }
-    .features-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+    .benefits-grid, .features-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
@@ -276,7 +277,6 @@ tbody tr:nth-child(even) { background-color: #F8F9FA; }
     .nav-menu.active { top: 70px; }
     .hero-title { font-size: 2.5rem; }
     .hero-subtitle { font-size: 1.1rem; }
-    .comparison-grid { grid-template-columns: 1fr; }
-    .features-grid { grid-template-columns: 1fr; }
+    .comparison-grid, .features-grid { grid-template-columns: 1fr; }
     .nav-logo { font-size: 1.5rem; }
 }
