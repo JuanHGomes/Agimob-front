@@ -6,6 +6,9 @@
     <title>AGIMOB - Simulador de Financiamento Imobiliário</title>
     <link rel="stylesheet" href="corzinha.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+   <div style="text-align: center;">
+    <img src="https://static.agibank.com.br/web_public/agi-ui/img/caquinhos-60px.png" alt="Ícone de Caco" width="1260">
+</div>
 </head>
 <body>
 
@@ -15,6 +18,7 @@
             <ul class="nav-menu">
                 <li class="nav-item"><a href="#como-funciona" class="nav-link">Como Funciona</a></li>
                 <li class="nav-item"><a href="#simulador" class="nav-link">Simulador</a></li>
+                <li class="nav-item"><a href="#clientes-agi" class="nav-link">Cliente Agi</a></li>
                 <li class="nav-item"><a href="#beneficios" class="nav-link">Benefícios</a></li>
             </ul>
             <div class="hamburger">
@@ -221,22 +225,17 @@
                             <p>Simule seu financiamento e compare os sistemas</p>
                         </div>
                         <form id="financing-form">
-                             <div class="form-group">
-                                <label for="cpf">Se for cliente Agi, digite seu CPF: </label>
-                                <input type="text" id="cpf" placeholder="Ex 111.111.111-11" required>
-                            </div>
                             <div class="form-group">
-                                <label for="valor-total">Valor do Imóvel *</label>
-                                <input type="text" id="valor-total" placeholder="Ex: 300.000" required>
+                                <label for="valor-imovel">Valor do Imóvel *</label>
+                                <input type="text" id="valor-imovel" placeholder="Ex: 300.000" required>
                             </div>
-                        
                             <div class="form-group">
                                 <label for="valor-entrada">Valor da Entrada *</label>
                                 <input type="text" id="valor-entrada" placeholder="Ex: 60.000" required>
                             </div>
                             <div class="form-group">
                                 <label for="prazo-anos">Prazo de Financiamento (anos)</label>
-                                <input type="number" id="prazo-anos" placeholder="Ex: 20, 25, 30 anos..." required>
+                                <input type="number" id="prazo-anos" placeholder="Ex: 20, 25, 30 anos" required>
                                 <small>Digite o prazo desejado (normalmente entre 10 e 35 anos)</small>
                             </div>
                             <div class="form-group">
@@ -267,37 +266,172 @@
                         </form>
                     </div>
 
-                   <div class="calculator-results" id="resultado-simulacao">
-    <div class="results-placeholder active">
-        <img src="https://api.iconify.design/ph:files-fill.svg?color=%23DDE4EE" alt="Ícone de arquivos">
-        <h3>Resultados da Simulação</h3>
-        <p>Preencha os dados para ver os resultados</p>
-    </div>
-    <div class="results-content">
-        <div class="results-comparison">
-            <div class="result-card" id="resultado-sac">
-                <h4>Resultado SAC</h4>
-                <p>Primeira Parcela: <span id="sac-primeira-parcela">--</span></p>
-                <p>Última Parcela: <span id="sac-ultima-parcela">--</span></p>
-                <p>Total de Juros: <span id="sac-total-juros">--</span></p>
-                <p>Total Pago: <span id="sac-total-pago">--</span></p>
+                    <div class="calculator-results" id="resultado-simulacao">
+                        <div class="results-placeholder active">
+                            <img src="https://api.iconify.design/ph:files-fill.svg?color=%23DDE4EE" alt="Ícone de arquivos">
+                            <h3>Resultados da Simulação</h3>
+                            <p>Preencha os dados para ver os resultados</p>
+                        </div>
+                        <div class="results-content">
+                             <div class="results-comparison">
+                                <div class="result-card" id="resultado-sac">
+                                    </div>
+                                <div class="result-card" id="resultado-price">
+                                    </div>
+                            </div>
+                            <div class="results-actions">
+                                <button id="btn-baixar-pdf" class="action-button pdf">Baixar PDF</button>
+                                <button id="btn-enviar-email" class="action-button email">Enviar por E-mail</button>
+                            </div>
+                            <p class="disclaimer">*Cálculos baseados em uma taxa de juros de 9% a.a.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="result-card" id="resultado-price">
-                <h4>Resultado PRICE</h4>
-                <p>Parcela Fixa: <span id="price-parcela-fixa">--</span></p>
-                <p>Total de Juros: <span id="price-total-juros">--</span></p>
-                <p>Total Pago: <span id="price-total-pago">--</span></p>
+        <section id="cliente-agi" style="background-color: #0066f2;">
+            <div class="agi-client">
+                <div class="section-header">
+                    <div class="titulo e subtitulo">
+                        <div id="seção cliente-botões">
+                    <h1 class="section-title-agi" style="color: white;">É cliente <span class="Agi" style="color: #77df40;">Agi</span>?</h1>
+                    <p class="section-subtitle-agi" style="color: white;">Entre agora na sua conta Agi ou fale com um dos nossos colaboradores</p>
+                    </div>
+                </div>
+                </div>
             </div>
-        </div>
-        <div class="results-actions">
-            <button id="btn-baixar-pdf" class="action-button pdf">Baixar PDF</button>
-            <button id="btn-enviar-email" class="action-button email">Enviar por E-mail</button>
-        </div>
-        <p class="disclaimer">*Cálculos baseados em uma taxa de juros de 9% a.a.</p>
-    </div>
+            <div class="login-cta" style="text-align: center;">
+                <a href="https://www.agi.com.br/" target="_blank" class="btn btn-primary">Acessar Conta Agi</a>
+                <a href="https://api.whatsapp.com/send?phone=551130042221&text=Ol%C3%A1!%20Meu%20c%C3%B3digo%20%C3%A9%20(Cgccdldbtb45Dpi)%20e%20quero%20falar%20com%20o%20Agi!&type=phone_number&app_absent=0" target="_blank" class="btn btn-secondary">Falar com um Colaborador</a>
+            </div>
+            <div style="text-align: center;">
+            <video autoplay loop muted playsinline width="700" >
+  <source src="https://static.agibank.com.br/web_public/site/images-site/familia-banner-hero-site.webm" type="video/mp4">.
+</video>
 </div>
+        </section>
 
+
+        <section class="why-us">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Por que escolher o <span>Simulador AGIMOB?</span></h2>
+                    <p class="section-subtitle">Oferecemos as melhores condições e ferramentas mais precisas do mercado</p>
+                </div>
+        
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon green-bg">
+                            <img src="https://api.iconify.design/ph:calculator-fill.svg?color=%2377DF40" alt="Ícone de Calculadora">
+                        </div>
+                        <h3>Simulação Precisa</h3>
+                        <p>Cálculos exatos usando sistemas SAC e PRICE com taxas reais do mercado</p>
+                    </div>
+        
+                    <div class="feature-item">
+                        <div class="feature-icon blue-bg">
+                            <img src="https://api.iconify.design/ph:chart-line-up-bold.svg?color=%230066F2" alt="Ícone de Gráfico">
+                        </div>
+                        <h3>Melhores Taxas AGIMOB</h3>
+                        <p>Taxa especial pra clientes AGIMOB, 3% menor que a concorrência</p>
+                    </div>
+        
+                    <div class="feature-item">
+                        <div class="feature-icon blue-bg">
+                            <img src="https://api.iconify.design/ph:clock-fill.svg?color=%230066F2" alt="Ícone de Relógio">
+                        </div>
+                        <h3>Prazo Estendido</h3>
+                        <p>Até 420 meses para financiamento, 40 meses a mais que outros bancos</p>
+                    </div>
+        
+                    <div class="feature-item">
+                        <div class="feature-icon green-bg">
+                            <img src="https://api.iconify.design/ph:shield-check-fill.svg?color=%2377DF40" alt="Ícone de Escudo">
+                        </div>
+                        <h3>Dados Seguros</h3>
+                        <p>Suas informações são protegidas e utilizadas apenas para simulação</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits" id="beneficios">
+            <div class="container">
+                <h2 class="section-title">Vantagens Exclusivas AGIMOB</h2>
+                <p class="section-subtitle">Veja por que nosso financiamento é a escolha certa para você.</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-header">
+                            <div class="benefit-icon">
+                                <img src="https://api.iconify.design/ph:shield-check-fill.svg?color=white" alt="Ícone de Escudo">
+                            </div>
+                            <h4>Seguro Incluído Gratuitamente</h4>
+                        </div>
+                        <p>
+                            Todo cliente AGIMOB GANHA o seguro do financiamento sem custo adicional. Uma proteção extra que garante tranquilidade para você e sua família, incluída automaticamente no seu contrato.
+                        </p>
+                    </div>
+        
+                    <div class="benefit-card">
+                        <div class="benefit-header">
+                            <div class="benefit-icon">
+                                <img src="https://api.iconify.design/ph:lightning-fill.svg?color=white" alt="Ícone de Raio">
+                            </div>
+                            <h4>Parcelas Flexíveis</h4>
+                        </div>
+                        <p>
+                            Oferecemos sistemas de parcelas flexíveis com a possibilidade de antecipar parcelas quando você tiver recursos disponíveis. Reduza o tempo do seu financiamento e economize ainda mais em juros.
+                        </p>
+                    </div>
+        
+                    <div class="benefit-card">
+                        <div class="benefit-header">
+                            <div class="benefit-icon">
+                                <img src="https://api.iconify.design/ph:arrows-clockwise-fill.svg?color=white" alt="Ícone de Recarregar">
+                            </div>
+                            <h4>Possibilidade de Repactuação</h4>
+                        </div>
+                        <p>
+                            Você pode renegociar o prazo total do financiamento para reduzir sua parcela mensal, adaptando-se às mudanças na sua vida financeira.
+                        </p>
+                        <div class="sub-benefit">
+                            <p><strong>Flexibilidade:</strong> Até 2 repactuações por ano, máximo de 3 no total (sujeito à análise e negociação)</p>
+                        </div>
+                    </div>
+        
+                    <div class="benefit-card">
+                        <div class="benefit-header">
+                            <div class="benefit-icon">
+                                <img src="https://api.iconify.design/ph:lock-fill.svg?color=white" alt="Ícone de Cadeado">
+                            </div>
+                            <h4>Seguro Prestamista Embutido</h4>
+                        </div>
+                        <p>
+                            O valor do seguro prestamista já está embutido no contrato. Em caso de insegurança financeira temporária, o seguro cobre suas parcelas por até 12 meses consecutivos.
+                        </p>
+                        <div class="sub-benefit">
+                            <p><strong>Proteção Total:</strong> Cobertura automática sem burocracia adicional em momentos de dificuldade</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="email-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="popup-close">&times;</button>
+            <h4>Enviar Simulação</h4>
+            <p>Digite seu e-mail para receber uma cópia detalhada da sua simulação.</p>
+            <form id="email-form">
+                <input type="email" id="email-input" placeholder="seuemail@exemplo.com" required>
+                <button type="submit" class="cta-button">Enviar</button>
+            </form>
+        </div>
+    </div>
+    
     
     <script src="response.js"></script>
 </body>
