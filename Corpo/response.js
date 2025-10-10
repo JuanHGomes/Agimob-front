@@ -1,259 +1,196 @@
-// Garante que o script só vai rodar depois que todo o HTML for carregado
+/* ==========================================================================
+   ARQUIVO DE SCRIPTS - AGIMOB
+   ========================================================================== */
+'use strict';
+
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- Módulo do Carrossel ---
-    function inicializarCarrossel() {
-        const secaoCarrossel = document.querySelector('#como-funciona');
-        if (!secaoCarrossel) return;
+    /* [1] NAVBAR ----------------------------------------------------------- */
+    const hamburger = document.querySelector(".hamburger");
+    const navMenu = document.querySelector(".nav-menu");
 
-        const wrapper = secaoCarrossel.querySelector('.carrossel-wrapper');
-        const slides = secaoCarrossel.querySelectorAll('.carrossel-slide');
-        const prevBtn = secaoCarrossel.querySelector('.prev-btn');
-        const nextBtn = secaoCarrossel.querySelector('.next-btn');
-        const dots = secaoCarrossel.querySelectorAll('.dot');
+    if (hamburger && navMenu) {
+        const navLinks = document.querySelectorAll(".nav-link");
 
-        let currentIndex = 0;
-        const totalSlides = slides.length;
+        const toggleMobileMenu = () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        };
 
-        function updateCarrossel() {
-            wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentIndex);
-            });
-        }
+        const closeMobileMenu = () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        };
 
-        nextBtn.addEventListener('click', () => {
-            currentIndex = (currentIndex + 1) % totalSlides;
-            updateCarrossel();
-        });
-
-        prevBtn.addEventListener('click', () => {
-            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-            updateCarrossel();
-        });
-
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                currentIndex = index;
-                updateCarrossel();
-            });
-        });
-
-        updateCarrossel();
+        hamburger.addEventListener("click", toggleMobileMenu);
+        navLinks.forEach(link => link.addEventListener("click", closeMobileMenu));
     }
 
-    // --- Módulo do Formulário de Simulação ---
-    function inicializarFormulario() {
-        const form = document.getElementById('form-simulacao');
-        if (!form) return;
+    /* [2] CARROSSEL -------------------------------------------------------- */
+    const track = document.querySelector('.carousel-track');
 
-        const checkboxParticipante = document.getElementById('incluir-participante');
-        const camposParticipante = document.getElementById('campos-participante');
-        const nomeInput = document.getElementById('nome-participante');
-        const rendaInput = document.getElementById('renda-participante');
-        const resultadoContainer = document.getElementById('resultado-simulacao');
-        const detalhesResultado = document.getElementById('detalhes-simulacao');
+    if (track) {
+        const slides = Array.from(track.children);
+        const dots = document.querySelectorAll('.carousel-pagination .dot');
+        const prevButton = document.querySelector('.carousel-button.prev');
+        const nextButton = document.querySelector('.carousel-button.next');
 
-        // Estado inicial acessibilidade
-        camposParticipante.setAttribute('aria-hidden', 'true');
-        camposParticipante.style.display = 'none';
+        if (slides.length > 0 && prevButton && nextButton) {
+            const slideWidth = slides[0].getBoundingClientRect().width;
 
-        checkboxParticipante.addEventListener('change', function () {
-            const isChecked = checkboxParticipante.checked;
-            camposParticipante.style.display = isChecked ? 'block' : 'none';
-            camposParticipante.setAttribute('aria-hidden', !isChecked);
-            nomeInput.required = isChecked;
-            rendaInput.required = isChecked;
-            if (!isChecked) {
-                nomeInput.value = '';
-                rendaInput.value = '';
-            }
-        });
+            const goToSlide = (targetIndex) => {
+                const offset = slideWidth * targetIndex;
+                track.style.transform = `translateX(-${offset}px)`;
 
-        // Variável para guardar o último resultado da simulação
-        let ultimoResultado = null;
+                const currentSlide = track.querySelector('.active');
+                if (currentSlide) currentSlide.classList.remove('active');
+                slides[targetIndex].classList.add('active');
 
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
+                const currentDot = document.querySelector('.carousel-pagination .active');
+                if (currentDot) currentDot.classList.remove('active');
+                if (dots[targetIndex]) dots[targetIndex].classList.add('active');
 
-            // Coleta de dados do formulário
-            const valorImovel = parseFloat(document.getElementById('valor-imovel').value);
-            const entrada = parseFloat(document.getElementById('entrada').value);
-            const prazoAnos = parseInt(document.getElementById('prazo').value);
-            const sistema = document.getElementById('sistema').value;
+                prevButton.disabled = (targetIndex === 0);
+                nextButton.disabled = (targetIndex === slides.length - 1);
+            };
 
-            if (entrada >= valorImovel) {
-                detalhesResultado.innerHTML = `<p style="color: red;">O valor da entrada deve ser menor que o valor do imóvel.</p>`;
-                resultadoContainer.style.display = 'block';
+            nextButton.addEventListener('click', () => {
+                const currentSlide = track.querySelector('.active');
+                const currentIndex = slides.findIndex(slide => slide === currentSlide);
+                if (currentIndex < slides.length - 1) goToSlide(currentIndex + 1);
+            });
+
+            prevButton.addEventListener('click', () => {
+                const currentSlide = track.querySelector('.active');
+                const currentIndex = slides.findIndex(slide => slide === currentSlide);
+                if (currentIndex > 0) goToSlide(currentIndex - 1);
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', e => {
+                    const targetIndex = parseInt(e.target.dataset.slide);
+                    if (!isNaN(targetIndex)) goToSlide(targetIndex);
+                });
+            });
+        }
+    }
+
+    /* [3] CALCULADORA ------------------------------------------------------ */
+    const form = document.getElementById('financing-form');
+
+    if (form) {
+        const formatCurrencyInput = (input) => {
+            let value = input.value.replace(/\D/g, '');
+            if (value === '') {
+                input.value = '';
                 return;
             }
+            input.value = new Intl.NumberFormat('pt-BR').format(parseInt(value));
+        };
 
-            const valorFinanciado = valorImovel - entrada;
-            const prazoMeses = prazoAnos * 12;
-            const taxaJurosAnual = 9;
-            const taxaJurosMensal = Math.pow(1 + (taxaJurosAnual / 100), 1 / 12) - 1;
+        const currencyInputs = document.querySelectorAll('#valor-imovel, #valor-entrada, #renda-bruta, #renda-conjuge');
+        currencyInputs.forEach(input => input.addEventListener('input', () => formatCurrencyInput(input)));
 
-            let resultadoHTML = '';
-            let resultadoSAC = null;
-            let resultadoPRICE = null;
-
-            if (sistema === 'SAC' || sistema === 'AMBOS') {
-                resultadoSAC = calcularSAC(valorFinanciado, prazoMeses, taxaJurosMensal);
-                resultadoHTML += gerarTabelaResultado('SAC', resultadoSAC);
-            }
-            if (sistema === 'PRICE' || sistema === 'AMBOS') {
-                resultadoPRICE = calcularPRICE(valorFinanciado, prazoMeses, taxaJurosMensal);
-                resultadoHTML += gerarTabelaResultado('PRICE', resultadoPRICE);
-            }
-
-            // Guarda o resultado para uso posterior (PDF)
-            ultimoResultado = {
-                sac: resultadoSAC,
-                price: resultadoPRICE
-            };
-
-            detalhesResultado.innerHTML = resultadoHTML;
-            resultadoContainer.style.display = 'block';
-
-            // Mostra os botões de ação se existirem
-            const acoes = document.getElementById('acoes-resultado');
-            if (acoes) acoes.style.display = 'block';
-        });
-
-        // Botão de baixar PDF
+        const incluirParticipanteCheckbox = document.getElementById('incluir-participante');
+        const conjugeField = document.querySelector('.conjuge-field');
+        const resultadoDiv = document.getElementById('resultado-simulacao');
+        const resultsPlaceholder = resultadoDiv?.querySelector('.results-placeholder');
+        const resultsContent = resultadoDiv?.querySelector('.results-content');
+        const resultadoSAC = document.getElementById('resultado-sac');
+        const resultadoPrice = document.getElementById('resultado-price');
         const btnBaixarPDF = document.getElementById('btn-baixar-pdf');
-        if (btnBaixarPDF) {
-            btnBaixarPDF.addEventListener('click', function () {
-                if (!ultimoResultado || (!ultimoResultado.sac && !ultimoResultado.price)) {
-                    alert('Primeiro, realize uma simulação.');
-                    return;
-                }
+        const btnEnviarEmail = document.getElementById('btn-enviar-email');
+        const emailPopup = document.getElementById('email-popup');
+        const emailForm = document.getElementById('email-form');
+        const popupCloseBtn = document.querySelector('.popup-close');
 
-                const params = new URLSearchParams();
-                if (ultimoResultado.sac) {
-                    params.append('sac_primeira', ultimoResultado.sac.primeiraParcela);
-                    params.append('sac_ultima', ultimoResultado.sac.ultimaParcela);
-                    params.append('sac_total', ultimoResultado.sac.totalPago);
-                }
-                if (ultimoResultado.price) {
-                    params.append('price_primeira', ultimoResultado.price.primeiraParcela);
-                    params.append('price_ultima', ultimoResultado.price.ultimaParcela);
-                    params.append('price_total', ultimoResultado.price.totalPago);
-                }
-
-                window.open(`http://localhost:3000/gerar-pdf?${params.toString()}`);
+        if (incluirParticipanteCheckbox && conjugeField) {
+            incluirParticipanteCheckbox.addEventListener('change', () => {
+                conjugeField.classList.toggle('hidden');
             });
         }
 
-        const formatarMoeda = (valor) => {
-            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const parseCurrency = (value) => {
+            return typeof value === 'string' ? Number(value.replace(/\D/g, '')) || 0 : 0;
         };
 
-        function calcularSAC(valor, meses, taxa) {
-            let saldoDevedor = valor;
-            let totalPago = 0;
-            const amortizacao = valor / meses;
-            const parcelas = [];
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
 
-            for (let i = 0; i < meses; i++) {
-                const juros = saldoDevedor * taxa;
-                const parcela = amortizacao + juros;
-                parcelas.push(parcela);
-                totalPago += parcela;
-                saldoDevedor -= amortizacao;
+            const dadosParaEnviar = {
+                valorTotal: parseCurrency(document.getElementById('valor-total')?.value),
+                valorEntrada: parseCurrency(document.getElementById('valor-entrada')?.value),
+                prazo: parseInt(document.getElementById('prazo-anos')?.value) || 0,
+                rendaUsuario: parseCurrency(document.getElementById('renda-bruta')?.value),
+                incluirParticipante: document.getElementById('incluir-participante')?.checked || false,
+                rendaParticipante: parseCurrency(document.getElementById('renda-conjuge')?.value),
+                tipo: document.getElementById('modalidade')?.value
+            };
+
+            const urlDoBackend = 'http://localhost:8080/agimob/simulacao';
+            const submitButton = form.querySelector('.cta-button');
+
+            if (submitButton) {
+                submitButton.textContent = 'Calculando...';
+                submitButton.disabled = true;
             }
 
-            return {
-                primeiraParcela: parcelas[0],
-                ultimaParcela: parcelas[parcelas.length - 1],
-                totalPago: totalPago
-            };
-        }
+            if (resultsContent) resultsContent.classList.remove('active');
+            if (resultsPlaceholder) resultsPlaceholder.classList.add('active');
 
-        function calcularPRICE(valor, meses, taxa) {
-            const fator = (taxa * Math.pow(1 + taxa, meses)) / (Math.pow(1 + taxa, meses) - 1);
-            const parcelaFixa = valor * fator;
-            const totalPago = parcelaFixa * meses;
+            fetch(urlDoBackend, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dadosParaEnviar)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro na resposta do servidor. Status: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(resultados => {
+                    console.log("Dados recebidos do backend:", resultados);
 
-            return {
-                primeiraParcela: parcelaFixa,
-                ultimaParcela: parcelaFixa,
-                totalPago: totalPago
-            };
-        }
+                    preencherDados('sac', resultados.sac);
+                    preencherDados('price', resultados.price);
 
-        function gerarTabelaResultado(sistema, resultado) {
-            return `
-                <div class="resultado-bloco">
-                    <h4>Sistema ${sistema}</h4>
-                    <p><strong>Primeira Parcela:</strong> ${formatarMoeda(resultado.primeiraParcela)}</p>
-                    <p><strong>Última Parcela:</strong> ${formatarMoeda(resultado.ultimaParcela)}</p>
-                    <p><strong>Total Pago:</strong> ${formatarMoeda(resultado.totalPago)}</p>
-                </div>
-            `;
-        }
+                    if (resultsPlaceholder) resultsPlaceholder.classList.remove('active');
+                    if (resultsContent) resultsContent.classList.add('active');
+                })
+                .catch(error => {
+                    console.error('Ocorreu um erro na simulação:', error);
+                    alert('Não foi possível obter a simulação. Verifique o console para mais detalhes.');
+                })
+                .finally(() => {
+                    if (submitButton) {
+                        submitButton.textContent = 'Calcular Financiamento';
+                        submitButton.disabled = false;
+                    }
+                });
+        });
+
+        const preencherDados = (sistema, data) => {
+            if (!data) return;
+
+            const formatarMoeda = (valor) =>
+                new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor);
+
+            if (sistema === 'sac' && resultadoSAC) {
+                document.getElementById('sac-primeira-parcela').textContent = formatarMoeda(data.primeiraParcela);
+                document.getElementById('sac-ultima-parcela').textContent = formatarMoeda(data.ultimaParcela);
+                document.getElementById('sac-total-juros').textContent = formatarMoeda(data.totalJuros);
+                document.getElementById('sac-total-pago').textContent = formatarMoeda(data.totalPago);
+                resultadoSAC.style.display = 'block';
+            }
+
+            if (sistema === 'price' && resultadoPrice) {
+                document.getElementById('price-parcela-fixa').textContent = formatarMoeda(data.parcelaFixa);
+                document.getElementById('price-total-juros').textContent = formatarMoeda(data.totalJuros);
+                document.getElementById('price-total-pago').textContent = formatarMoeda(data.totalPago);
+                resultadoPrice.style.display = 'block';
+            }
+        };
     }
 
-    inicializarCarrossel();
-    inicializarFormulario();
-
-    // Variável global para guardar o último resultado
-    let ultimoResultado = null;
-
-    // Exponha ultimoResultado para outros módulos se necessário
-    window.setUltimoResultado = function(resultado) {
-        ultimoResultado = resultado;
-    };
-
-    // Email UI logic
-    const containerEmail = document.getElementById('container-email');
-    const feedbackEmail = document.getElementById('feedback-email');
-
-    // Listener para mostrar o campo de e-mail
-    document.getElementById('btn-mostrar-email').addEventListener('click', function() {
-        containerEmail.style.display = 'block';
-    });
-
-    // Listener para confirmar e enviar o e-mail
-    document.getElementById('btn-confirmar-envio').addEventListener('click', function() {
-        const email = document.getElementById('input-email').value;
-
-        // Validação simples de e-mail
-        if (!email || !email.includes('@')) {
-            feedbackEmail.textContent = 'Por favor, insira um e-mail válido.';
-            feedbackEmail.style.color = 'red';
-            return;
-        }
-
-        if (!ultimoResultado) {
-            alert('Primeiro, realize uma simulação.');
-            return;
-        }
-
-        feedbackEmail.textContent = 'Enviando...';
-        feedbackEmail.style.color = 'blue';
-
-        // Prepara os dados para enviar ao backend
-        const dadosEmail = {
-            destinatario: email,
-            resultado: ultimoResultado
-        };
-
-        // Usa o fetch para chamar o endpoint de e-mail
-        fetch('http://localhost:3000/enviar-email', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(dadosEmail)
-        })
-        .then(response => response.json())
-        .then(data => {
-            feedbackEmail.textContent = data.message;
-            feedbackEmail.style.color = 'green';
-        })
-        .catch(error => {
-            feedbackEmail.textContent = 'Erro ao enviar o e-mail.';
-            feedbackEmail.style.color = 'red';
-            console.error('Erro:', error);
-        });
-    });
-});
+}); // fim do DOMContentLoaded
